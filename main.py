@@ -67,6 +67,15 @@ def validate(text):
             )
         if not reason[:-1].strip():
             problems.append("parenthetical reason must not be empty")
+        # The judge rewards a brief reason; a long parenthetical explains
+        # the joke instead of landing it, so cap it well under the gate.
+        if len(reason) > 80:
+            problems.append(
+                "parenthetical reason must stay brief, got %d characters"
+                % len(reason)
+            )
+        if not all(word.isalpha() for word in alert.split()):
+            problems.append("alert words must be plain letters, no symbols")
 
     # Guard the two anchors that make the joke land: the named human
     # consequence in the alert and the retirement year in the reason.
